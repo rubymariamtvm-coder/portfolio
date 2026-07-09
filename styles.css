@@ -10,6 +10,18 @@
   --shadow: 0 20px 45px rgba(2, 6, 23, 0.35);
 }
 
+:root[data-theme='light'] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #eef2ff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0369a1;
+  --accent-2: #4338ca;
+  --border: rgba(15, 23, 42, 0.1);
+  --shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -21,9 +33,10 @@ html {
 body {
   margin: 0;
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
-  background: linear-gradient(135deg, var(--bg), #020617);
+  background: linear-gradient(135deg, var(--bg), var(--surface-2));
   color: var(--text);
   line-height: 1.7;
+  transition: background 180ms ease, color 180ms ease;
 }
 
 a {
@@ -45,6 +58,23 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 0;
+  gap: 1rem;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border-radius: 999px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
 }
 
 .brand {
@@ -84,6 +114,35 @@ a {
   max-width: 1100px;
   margin: 5rem auto 0;
   padding: 2rem 0 3rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.avatar-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.avatar-card img {
+  width: 100%;
+  display: block;
+  border-radius: 1rem;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .eyebrow {
@@ -232,28 +291,38 @@ footer {
 }
 
 @media (max-width: 760px) {
+  .nav-controls {
+    position: relative;
+  }
+
   .nav-toggle {
     display: block;
   }
 
   .nav-links {
     position: absolute;
-    top: 68px;
-    right: 1.2rem;
+    top: 52px;
+    right: 0;
     flex-direction: column;
     background: var(--surface);
     padding: 1rem;
     border-radius: 0.8rem;
     border: 1px solid var(--border);
     display: none;
+    z-index: 10;
   }
 
   .nav-links.open {
     display: flex;
   }
 
+  .hero-grid,
   .about-card,
   .card-grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact-actions {
+    justify-content: center;
   }
 }

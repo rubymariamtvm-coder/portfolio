@@ -1,58 +1,70 @@
 const resume = {
-  name: 'Bijoy',
-  role: 'Frontend Developer & UI Engineer',
+  name: 'Ruby Mariam Jacob',
+  role: 'B.Tech ECE Student | Embedded Systems Enthusiast',
   summary:
-    'I build clean, accessible, and responsive web experiences that blend strong design principles with practical development skills.',
+    'Electronics and Communication Engineering student with a strong interest in embedded systems, robotics, and automotive electronics.',
   about:
-    'I am a self-driven developer with a passion for turning ideas into polished digital products. I enjoy crafting thoughtful interfaces, writing maintainable code, and continuously learning modern web technologies.',
-  location: 'Dhaka, Bangladesh',
-  email: 'bijoy@example.com',
-  phone: '+880 1712 000000',
+    'B.Tech Electronics and Communication Engineering student with a strong interest in embedded systems, robotics, and automotive electronics. Experienced in developing hardware-software projects using Raspberry Pi, Arduino, and Flask, with hands-on exposure through technical projects and an industry internship.',
+  location: 'India',
+  email: 'rubymariamtvm@gmail.com',
+  phone: '6282945618',
   experience: [
     {
-      title: 'Frontend Developer',
-      company: 'Freelance Studio',
-      period: '2022 – Present',
-      details: 'Designed and developed responsive landing pages and portfolio sites for startups and individuals using HTML, CSS, and JavaScript.'
-    },
-    {
-      title: 'Web UI Specialist',
-      company: 'Digital Agency',
-      period: '2020 – 2022',
-      details: 'Worked closely with design teams to implement component-based interfaces and improve accessibility across client projects.'
+      title: 'Embedded Systems Intern',
+      company: 'Tachlog Pvt. Ltd.',
+      period: 'June 2026',
+      details: 'Worked on embedded systems development involving Raspberry Pi, Arduino, and STM32. Gained practical experience in sensor interfacing, PCB concepts, firmware development, and embedded Linux.'
     }
   ],
   projects: [
     {
-      title: 'Personal Portfolio',
-      meta: 'HTML • CSS • JavaScript',
-      description: 'A modern single-page portfolio that highlights skills, experience, and project work in a clean format.'
+      title: 'Remote-Controlled Rover using Raspberry Pi 5',
+      meta: 'Raspberry Pi • Flask • Web Interface',
+      description: 'Developed a rover with remote SSH connectivity, a Flask web server for browser-based control, and live webcam streaming for navigation feedback.'
     },
     {
-      title: 'Business Landing Page',
-      meta: 'Responsive UI',
-      description: 'A conversion-focused landing page with strong storytelling, fast load times, and a mobile-first layout.'
+      title: 'Line Follower Robot',
+      meta: 'IR Sensors • Control Logic',
+      description: 'Designed and built a line follower robot using IR sensors and control logic, gaining experience in circuit design, sensor integration, and debugging.'
     },
     {
-      title: 'Task Dashboard',
-      meta: 'Frontend Interaction',
-      description: 'A polished dashboard concept with dynamic cards, filtering, and interactive state updates.'
+      title: 'Ambient Light Dependent Lamp',
+      meta: 'Arduino • LDR • PWM',
+      description: 'Built an Arduino-based lamp that used an LDR and PWM to automatically adjust LED brightness based on ambient light.'
     }
   ],
-  skills: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'Accessibility', 'Git', 'React Basics', 'UI Prototyping'],
+  skills: [
+    'C & C++',
+    'Python',
+    'Arduino & Arduino IDE',
+    'Raspberry Pi 5',
+    'STM32 & STM32 CubeIDE',
+    'Flask',
+    'Linux',
+    'Git & GitHub',
+    'Sensor Interfacing',
+    'PWM',
+    'Embedded Systems',
+    'Communication',
+    'Teamwork & Collaboration',
+    'Problem Solving',
+    'Adaptability',
+    'Time Management',
+    'Analytical Thinking'
+  ],
   education: [
     {
-      title: 'B.Sc. in Computer Science',
-      school: 'University Name',
-      period: '2016 – 2020'
+      title: 'B.Tech in Electronics and Communication Engineering',
+      school: 'Govt. Model Engineering College',
+      period: '2025 – Present'
     },
     {
-      title: 'Diploma in Web Development',
-      school: 'Online Learning Program',
-      period: '2021'
+      title: 'Senior Secondary & Higher Secondary Schooling',
+      school: 'St. Thomas Central School (CBSE)',
+      period: '2011 – 2025'
     }
   ],
-  contactMessage: 'I am open to freelance projects, collaboration, and full-time opportunities. Feel free to reach out.'
+  contactMessage: 'I am interested in embedded systems, robotics, IoT, and automotive electronics projects. I would love to connect for collaboration or opportunities.'
 };
 
 function renderResume() {
@@ -124,5 +136,24 @@ function setupNavigation() {
   });
 }
 
+function setupThemeToggle() {
+  const toggle = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  const storedTheme = localStorage.getItem('portfolio-theme');
+
+  if (storedTheme === 'light') {
+    root.setAttribute('data-theme', 'light');
+    toggle.textContent = '☀️';
+  }
+
+  toggle.addEventListener('click', () => {
+    const isLight = root.getAttribute('data-theme') === 'light';
+    root.setAttribute('data-theme', isLight ? 'dark' : 'light');
+    toggle.textContent = isLight ? '🌙' : '☀️';
+    localStorage.setItem('portfolio-theme', isLight ? 'dark' : 'light');
+  });
+}
+
 renderResume();
 setupNavigation();
+setupThemeToggle();
